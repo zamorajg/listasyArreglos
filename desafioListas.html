@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafíos con Listas (Arrays)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background-color: #252526;
+            padding: 2rem 3rem;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        h1 {
+            color: #4ec9b0;
+        }
+        p {
+            font-size: 1.1rem;
+        }
+        code {
+            background-color: #333;
+            color: #ce9178;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Desafíos con Listas (Arrays)</h1>
+        <p>Abre la consola de desarrollador (<code>F12</code>) para ver los resultados de cada desafío.</p>
+    </div>
+
+    <script>
+        // --- Desafío 1 ---
+        // Crea una lista vacía llamada "listaGenerica".
+        let listaGenerica = [];
+        console.log("Desafío 1: Lista Genérica Vacía", listaGenerica);
+
+        // --- Desafío 2 ---
+        // Crea una lista de lenguajes de programación.
+        let lenguagesDeProgramacion = ['JavaScript', 'C', 'C++', 'Kotlin', 'Python'];
+        console.log("Desafío 2: Lista de Lenguajes", lenguagesDeProgramacion);
+
+        // --- Desafío 3 ---
+        // Agrega más elementos a la lista.
+        lenguagesDeProgramacion.push('Java', 'Ruby', 'GoLang');
+        console.log("Desafío 3: Lista con más lenguajes", lenguagesDeProgramacion);
+
+        // --- Desafío 4 ---
+        // Crea una función que muestre en la consola todos los elementos de la lista.
+        function mostrarLista(lista) {
+            console.log("--- Inicio de la lista ---");
+            lista.forEach(elemento => console.log(elemento));
+            console.log("--- Fin de la lista ---");
+        }
+        console.log("Desafío 4: Mostrando la lista de lenguajes:");
+        mostrarLista(lenguagesDeProgramacion);
+
+        // --- Desafío 5 ---
+        // Crea una función que muestre la lista en orden inverso.
+        function mostrarListaInversa(lista) {
+            console.log("--- Inicio de la lista (inversa) ---");
+            // Se crea una copia para no modificar la lista original
+            [...lista].reverse().forEach(elemento => console.log(elemento));
+            console.log("--- Fin de la lista (inversa) ---");
+        }
+        console.log("Desafío 5: Mostrando la lista en orden inverso:");
+        mostrarListaInversa(lenguagesDeProgramacion);
+
+        // --- Desafío 6 ---
+        // Crea una función que calcule el promedio de los elementos en una lista de números.
+        function calcularPromedio(listaNumeros) {
+            let suma = 0;
+            for (let i = 0; i < listaNumeros.length; i++) {
+                suma += listaNumeros[i];
+            }
+            return suma / listaNumeros.length;
+        }
+        let numerosParaPromedio = [10, 20, 30, 40, 50];
+        console.log(`Desafío 6: El promedio de [${numerosParaPromedio}] es:`, calcularPromedio(numerosParaPromedio));
+
+        // --- Desafío 7 ---
+        // Crea una función que muestre el número más grande y el más pequeño en una lista.
+        function encontrarMayorYMenor(listaNumeros) {
+            let mayor = Math.max(...listaNumeros);
+            let menor = Math.min(...listaNumeros);
+            console.log(`El número más grande es: ${mayor}`);
+            console.log(`El número más pequeño es: ${menor}`);
+        }
+        let listaDeNumeros = [5, 25, 2, 88, 15];
+        console.log(`Desafío 7: Analizando la lista [${listaDeNumeros}]:`);
+        encontrarMayorYMenor(listaDeNumeros);
+
+        // --- Desafío 8 ---
+        // Crea una función que devuelva la suma de todos los elementos en una lista.
+        function sumarElementos(listaNumeros) {
+            return listaNumeros.reduce((acumulador, valorActual) => acumulador + valorActual, 0);
+        }
+        let numerosParaSumar = [1, 2, 3, 4, 5];
+        console.log(`Desafío 8: La suma de [${numerosParaSumar}] es:`, sumarElementos(numerosParaSumar));
+
+        // --- Desafío 9 ---
+        // Crea una función que devuelva la posición en la lista donde se encuentra un elemento.
+        function encontrarPosicion(lista, elemento) {
+            return lista.indexOf(elemento);
+        }
+        console.log(`Desafío 9: La posición de 'C++' en la lista es:`, encontrarPosicion(lenguagesDeProgramacion, 'C++'));
+        console.log(`Desafío 9: La posición de 'TypeScript' en la lista es:`, encontrarPosicion(lenguagesDeProgramacion, 'TypeScript'));
+
+        // --- Desafío 10 ---
+        // Crea una función que reciba dos listas y devuelva una nueva lista con la suma de los elementos.
+        function sumarListas(lista1, lista2) {
+            let listaSuma = [];
+            for (let i = 0; i < lista1.length; i++) {
+                listaSuma.push(lista1[i] + lista2[i]);
+            }
+            return listaSuma;
+        }
+        let listaA = [10, 20, 30];
+        let listaB = [5, 15, 25];
+        console.log(`Desafío 10: La suma de [${listaA}] y [${listaB}] es:`, sumarListas(listaA, listaB));
+
+        // --- Desafío 11 ---
+        // Crea una función que devuelva una nueva lista con el cuadrado de cada número.
+        function calcularCuadrados(listaNumeros) {
+            return listaNumeros.map(numero => numero * numero);
+        }
+        let numerosOriginales = [2, 4, 6, 8];
+        console.log(`Desafío 11: El cuadrado de los elementos de [${numerosOriginales}] es:`, calcularCuadrados(numerosOriginales));
+
+    </script>
+</body>
+</html>
